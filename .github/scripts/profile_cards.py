@@ -18,6 +18,9 @@ BG, BORDER = "#0b0d11", "#1c2420"
 ACCENT, TEXT, MUTED = "#8fb5a5", "#e8ebe6", "#9aa39f"
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
 
+# Build and config files that GitHub counts as languages but that say little about the code.
+IGNORED_LANGUAGES = {"Procfile", "Dockerfile", "Makefile", "Mako", "Batchfile", "Shell"}
+
 QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -74,13 +77,17 @@ def stats_card(u):
     repos = u["repositories"]
     c = u["contributionsCollection"]
     stars = sum(n["stargazerCount"] for n in repos["nodes"])
+    commits = c.get("totalCommitContributions")
+    if commits is not None:
+        commits += c.get("restrictedContributionsCount") or 0
     rows = [
         ("Contributions in the last year", c["contributionCalendar"]["totalContributions"]),
-        ("Commits in the last year", c["totalCommitContributions"] + c["restrictedContributionsCount"]),
-        ("Pull requests", c["totalPullRequestContributions"]),
+        ("Commits in the last year", commits),
+        ("Pull requests", c.get("totalPullRequestContributions")),
         ("Public repositories", repos["totalCount"]),
-        ("Stars earned", stars),
+        ("Stars earned", stars or None),
     ]
+    rows = [r for r in rows if r[1] is not None]
     inner = ""
     for i, (label, value) in enumerate(rows):
         y = 74 + i * 26
@@ -91,17 +98,23 @@ def stats_card(u):
             f'font-weight="600" text-anchor="end">{value:,}</text>\n'
         )
     name = u.get("name") or USERNAME
-    return frame(467, 200, f"{name}'s GitHub Stats", inner)
+    return frame(467, 70 + len(rows) * 26, f"{name}'s GitHub Stats", inner)
 
 
 def langs_card(u, top=6):
-    totals = {}
+    # Score = sqrt(bytes) * sqrt(number of repos using it), so one large notebook
+    # full of outputs doesn't drown out languages used across many projects.
+    sizes, counts, colors = {}, {}, {}
     for repo in u["repositories"]["nodes"]:
         for e in repo["languages"]["edges"]:
             n = e["node"]
-            t = totals.setdefault(n["name"], [0, n["color"] or ACCENT])
-            t[0] += e["size"]
-    ranked = sorted(totals.items(), key=lambda kv: kv[1][0], reverse=True)[:top]
+            if n["name"] in IGNORED_LANGUAGES:
+                continue
+            sizes[n["name"]] = sizes.get(n["name"], 0) + e["size"]
+            counts[n["name"]] = counts.get(n["name"], 0) + 1
+            colors[n["name"]] = n["color"] or ACCENT
+    scores = {k: (sizes[k] ** 0.5) * (counts[k] ** 0.5) for k in sizes}
+    ranked = sorted(((k, [v, colors[k]]) for k, v in scores.items()), key=lambda kv: kv[1][0], reverse=True)[:top]
     total = sum(v[0] for _, v in ranked) or 1
     width, bar_w = 350, 300
     inner = f'<clipPath id="bar"><rect x="25" y="52" width="{bar_w}" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">'
