@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="467" height="122" viewBox="0 0 467 122" role="img" aria-label="Jawad Bilal's GitHub Stats">
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="174" viewBox="0 0 467 174" role="img" aria-label="Jawad Bilal's GitHub Stats">
 <title>Jawad Bilal's GitHub Stats</title>
-<rect x="0.5" y="0.5" width="466" height="121" rx="8" fill="#0b0d11" stroke="#1c2420"/>
+<rect x="0.5" y="0.5" width="466" height="173" rx="8" fill="#0b0d11" stroke="#1c2420"/>
 <text x="25" y="36" fill="#8fb5a5" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600">Jawad Bilal's GitHub Stats</text>
 <circle cx="31" cy="69" r="4" fill="#8fb5a5"/><text x="45" y="74" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14">Contributions in the last year</text><text x="440" y="74" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="end">523</text>
-<circle cx="31" cy="95" r="4" fill="#8fb5a5"/><text x="45" y="100" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14">Public repositories</text><text x="440" y="100" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="end">20</text>
+<circle cx="31" cy="95" r="4" fill="#8fb5a5"/><text x="45" y="100" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14">Commits in the last year</text><text x="440" y="100" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="end">508</text>
+<circle cx="31" cy="121" r="4" fill="#8fb5a5"/><text x="45" y="126" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14">Pull requests</text><text x="440" y="126" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="end">6</text>
+<circle cx="31" cy="147" r="4" fill="#8fb5a5"/><text x="45" y="152" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14">Public repositories</text><text x="440" y="152" fill="#e8ebe6" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="end">20</text>
 </svg>
