@@ -116,7 +116,7 @@ def langs_card(u, top=6):
     scores = {k: (sizes[k] ** 0.5) * (counts[k] ** 0.5) for k in sizes}
     ranked = sorted(((k, [v, colors[k]]) for k, v in scores.items()), key=lambda kv: kv[1][0], reverse=True)[:top]
     total = sum(v[0] for _, v in ranked) or 1
-    width, bar_w = 350, 300
+    width, bar_w = 420, 370
     inner = f'<clipPath id="bar"><rect x="25" y="52" width="{bar_w}" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">'
     x = 25.0
     for name, (size, color) in ranked:
@@ -126,7 +126,7 @@ def langs_card(u, top=6):
     inner += "</g>\n"
     for i, (name, (size, color)) in enumerate(ranked):
         col, row = i % 2, i // 2
-        cx, cy = 30 + col * 155, 86 + row * 24
+        cx, cy = 30 + col * 200, 86 + row * 24
         inner += (
             f'<circle cx="{cx}" cy="{cy - 4}" r="5" fill="{color}"/>'
             f'<text x="{cx + 12}" y="{cy}" fill="{TEXT}" font-family="{FONT}" font-size="13">'
