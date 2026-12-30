@@ -122,9 +122,16 @@ A modern full-stack e-commerce platform featuring secure authentication, product
 
 ## 📊 GitHub Stats
 
-![Jawad's GitHub Stats](https://github-readme-stats.vercel.app/api?username=jawad-bilal&show_icons=true&theme=tokyonight)
+![Jawad's contribution graph](https://github-readme-activity-graph.vercel.app/graph?username=jawad-bilal&bg_color=0b0d11&color=8fb5a5&line=8fb5a5&point=e8ebe6&area=true&area_color=8fb5a5&hide_border=true)
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=jawad-bilal&layout=compact&theme=tokyonight)
+<!--
+  The two cards below use my own copy of github-readme-stats.
+  After deploying it on Vercel, replace YOUR-STATS-APP in both links with the deployment's name.
+-->
+
+![Jawad's GitHub Stats](https://YOUR-STATS-APP.vercel.app/api?username=jawad-bilal&show_icons=true&hide_border=true&bg_color=0b0d11&title_color=8fb5a5&icon_color=8fb5a5&text_color=e8ebe6)
+
+![Top Languages](https://YOUR-STATS-APP.vercel.app/api/top-langs/?username=jawad-bilal&layout=compact&hide_border=true&bg_color=0b0d11&title_color=8fb5a5&text_color=e8ebe6)
 
 ## 🤝 Connect With Me
 
